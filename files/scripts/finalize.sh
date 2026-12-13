@@ -55,6 +55,16 @@ grep -qF '60-custom.just' /usr/share/ublue-os/justfile
 dnf -y reinstall util-linux
 command -v chsh
 
+# Ship English locales only instead of every glibc locale (~230 MB). glibc
+# needs some langpack, so swap rather than remove; other languages can be
+# layered with `rpm-ostree install glibc-langpack-<code>`
+dnf -y swap glibc-all-langpacks glibc-langpack-en
+if rpm -q glibc-all-langpacks; then
+  echo "glibc-all-langpacks is still installed" >&2
+  exit 1
+fi
+locale -a | grep -qx 'en_US.utf8'
+
 # New users (including the one made in the installer) log in to zsh
 sed -i 's|^SHELL=.*|SHELL=/usr/bin/zsh|' /etc/default/useradd
 grep -qx 'SHELL=/usr/bin/zsh' /etc/default/useradd

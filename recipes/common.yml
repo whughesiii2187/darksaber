@@ -8,6 +8,11 @@ modules:
         - yalter/niri
         - avengemedia/danklinux
         - avengemedia/dms
+    remove:
+      packages:
+        # The base image ships Firefox as an RPM; Zen (Flatpak) replaces it
+        - firefox
+        - firefox-langpacks
     install:
       packages:
         # --- Compositor & shell ---
@@ -206,3 +211,8 @@ modules:
         notify: false
 
   - type: signing # this sets up the proper policy & signing files for signed images to work fully
+
+  # Last, so every BlueBuild module has finished with its build tooling
+  - type: script
+    scripts:
+      - cleanup.sh
