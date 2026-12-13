@@ -8,10 +8,6 @@ modules:
         - yalter/niri
         - avengemedia/danklinux
         - avengemedia/dms
-      files:
-        - vscode.repo # files/dnf/vscode.repo
-      keys:
-        - https://packages.microsoft.com/keys/microsoft.asc
     install:
       packages:
         # --- Compositor & shell ---
@@ -64,7 +60,6 @@ modules:
         - nm-connection-editor
         - imv # image viewer
         - mpv # video player
-        - yt-dlp # lets mpv play YouTube/online URLs
         # Keyboard-driven PDF viewer, alternative to the Papers flatpak
         # - zathura
         # - zathura-pdf-mupdf
@@ -122,34 +117,26 @@ modules:
         - podman
         - podman-docker # `docker` command backed by podman
         - podman-compose
-        - podman-tui
-        - buildah # build images
-        - skopeo # copy/inspect images
         - distrobox
         - incus # system containers and VMs
-        - code # VS Code, as an RPM so it can reach podman and host tools
         - git-core
         - git-lfs
         - git-credential-libsecret # store HTTPS git logins in the keyring
-        - gcc # nvim-treesitter compiles its parsers with the system cc
-        - nodejs # runs the devcontainer CLI (files/scripts/cli-tools.sh)
-        - nodejs-npm
+        # The system C compiler: nvim-treesitter builds its parsers with it,
+        # and Homebrew's gcc formula needs it to finish installing
+        - gcc
 
         # --- CLI essentials ---
+        # Personal CLI tools (tmux, fzf, ripgrep, lazygit, Claude Code, ...)
+        # come from Homebrew after install, not from the image
         - zsh
         - just
         - fastfetch
         - btop
         - inxi
         - jq
-        - fzf
-        - stow # dotfiles
-        - tmux
         - neovim
-        - ripgrep
-        - bat
-        - tree-sitter-cli
-        - wev
+        - wev # shows key names for niri binds
         - wget2-wget
         - unzip
         - 7zip
@@ -194,7 +181,6 @@ modules:
 
   - type: script
     scripts:
-      - cli-tools.sh
       - finalize.sh
 
   - type: default-flatpaks
@@ -202,29 +188,20 @@ modules:
       - notify: false # v2 runs on every boot, so true means a notification every boot
         scope: system
         # If no repo information is specified, Flathub will be used by default
-        install: # system flatpaks we want all users to have and not remove
-          - org.mozilla.firefox
+        # The base set every user gets. Everything else is installed later,
+        # from Bazaar or a personal setup script.
+        install:
+          - app.zen_browser.zen
           - io.github.kolunmi.Bazaar # app store
           - com.github.tchx84.Flatseal
+          - it.mijorus.gearlever # AppImage manager
+          - org.libreoffice.LibreOffice
           - org.gnome.TextEditor
           - org.gnome.Papers # PDFs
           - org.gnome.Calculator
-          - org.libreoffice.LibreOffice
-          - it.mijorus.gearlever # AppImage manager
-          - io.podman_desktop.PodmanDesktop # GUI for containers, pods and images
-          - app.zen_browser.zen
-          - org.torproject.torbrowser-launcher
-          - com.bitwarden.desktop
-          - me.proton.Pass
-          - com.protonvpn.www
           - org.gnome.seahorse.Application # manage gnome-keyring passwords and keys
+          - org.torproject.torbrowser-launcher
           - org.localsend.localsend_app
-          - us.zoom.Zoom
-          - com.ktechpit.whatsie # WhatsApp
-          - com.spotify.Client
-          - org.videolan.VLC
-          - org.qbittorrent.qBittorrent
-          - com.github.PintaProject.Pinta # image editor
       - scope: user # Also add Flathub user repo, but no user packages
         notify: false
 

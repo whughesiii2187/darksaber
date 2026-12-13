@@ -43,7 +43,7 @@ test -f /usr/share/darksaber/ufw/user6.rules
 git lfs install --system
 
 # Fail the build early if the dev tooling is missing
-command -v docker podman-compose buildah skopeo incus code
+command -v docker podman-compose distrobox incus virt-manager
 test -f /usr/lib/systemd/user/podman.socket
 
 # darksaber's `ujust` commands live in 60-custom.just; make sure the base
@@ -72,4 +72,4 @@ done
 test -f /etc/yum.repos.d/fedora.repo
 
 # Fail the build early if the CLI tools are missing
-command -v stow tmux nvim rg bat tree-sitter gcc fzf
+command -v nvim gcc fastfetch btop inxi 7z tor
