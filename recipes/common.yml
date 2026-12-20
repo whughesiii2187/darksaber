@@ -186,6 +186,7 @@ modules:
 
   - type: script
     scripts:
+      - password-managers.sh # Bitwarden and Proton Pass; can't copy as Flatpaks
       - finalize.sh
 
   - type: default-flatpaks

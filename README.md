@@ -9,13 +9,13 @@ A Fedora Atomic image for containerized development, built with [BlueBuild](http
 
 - **Base:** `ghcr.io/ublue-os/base-main` / `base-nvidia` (Fedora Atomic + codecs/firmware, no desktop environment)
 - **Desktop:** Niri, Dux Shell, `dms-greeter` on greetd, Ghostty, [Dux Files](https://duxlabs.dev/docs/dfiles)
-- **Apps:** Zen (the default browser), Tor Browser, LibreOffice, LocalSend, Papers, Text Editor, Calculator, Seahorse, Bazaar, Flatseal and Gear Lever as Flatpaks (installed on first boot); imv and mpv for images and video. Install anything else from Bazaar.
+- **Apps:** Zen (the default browser), Tor Browser, LibreOffice, LocalSend, Papers, Text Editor, Calculator, Seahorse, Bazaar, Flatseal and Gear Lever as Flatpaks (installed on first boot); imv and mpv for images and video. Bitwarden and Proton Pass are in the image as RPMs, because Niri blocks the way their Flatpaks copy to the clipboard. Install anything else from Bazaar.
 - **CLI:** zsh (the default login shell), Neovim (with gcc for its parsers), btop, fastfetch, inxi, jq, 7zip and just. Install personal CLI tools with Homebrew.
 - **System:** ufw as the firewall, Homebrew for the first user.
 
 ## Development workflow
 
-The host stays clean: language runtimes live in containers, and GUI apps come from Flatpak. The image carries only the base; Homebrew and Bazaar are there for anything else.
+The host stays clean: language runtimes live in containers, and GUI apps come from Flatpak, apart from the few that can't work in its sandbox. The image carries only the base; Homebrew and Bazaar are there for anything else.
 
 - **Containers:** rootless Podman with `podman-compose`. `docker` is Podman, and `DOCKER_HOST` points at the Podman socket, so devcontainers, VS Code Dev Containers, Testcontainers and `act` work without Docker.
 - **Dev boxes:** `ujust devbox` creates `fedora-dev` and `ubuntu-dev` distroboxes with build tools (defined in `/usr/share/darksaber/distrobox.ini`).
