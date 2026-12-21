@@ -65,6 +65,10 @@ dnf -y install "${deps[@]}"
 # be pulled in alongside them
 rpm -U --nosignature "$workdir/bitwarden.rpm" "$workdir/proton-pass.rpm"
 
+# Bitwarden's installer makes this setuid root when user namespaces don't work,
+# which is the case in the build container but not on the installed system
+chmod 0755 /opt/Bitwarden/chrome-sandbox
+
 # Fail the build early if either app is missing
 rpm -q bitwarden proton-pass
 test -x /opt/Bitwarden/bitwarden
